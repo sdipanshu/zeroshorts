@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "UnShort — Hide & Block Shorts on YouTube™",
+  "short_name": "UnShort",
+  "version": "1.1.0",
+  "description": "Hide YouTube™ Shorts everywhere: home, search, subscriptions, channels and mobile. One-click on/off. No data collected.",
+  "permissions": ["storage"],
+  "minimum_chrome_version": "105",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "UnShort",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-blocking": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Turn Shorts blocking on or off"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

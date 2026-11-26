@@ -1,0 +1,46 @@
+/* Two layers, both scoped to html.ysb-on so toggling the class turns blocking on/off instantly.
+
+   Layer 1 (this list): YouTube's current element names. Hides Shorts before the page even paints,
+   but YouTube renames elements from time to time, so it is only a head start. (Tests add
+   .ysb-generic-only to switch this layer off and check that layer 2 copes alone.) */
+
+/* --- Sidebar / mini sidebar / mobile bottom bar entries --- */
+html.ysb-on:not(.ysb-generic-only) ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.ysb-on:not(.ysb-generic-only) ytd-guide-entry-renderer:has(a:is([href="/shorts"], [href^="/shorts/"])),
+html.ysb-on:not(.ysb-generic-only) ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.ysb-on:not(.ysb-generic-only) ytd-mini-guide-entry-renderer:has(a:is([href="/shorts"], [href^="/shorts/"])),
+html.ysb-on:not(.ysb-generic-only) ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+
+/* --- Shorts shelves (home, subscriptions, search, watch-page sidebar) --- */
+html.ysb-on:not(.ysb-generic-only) ytd-reel-shelf-renderer,
+html.ysb-on:not(.ysb-generic-only) ytm-reel-shelf-renderer,
+html.ysb-on:not(.ysb-generic-only) ytd-rich-shelf-renderer[is-shorts],
+html.ysb-on:not(.ysb-generic-only) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.ysb-on:not(.ysb-generic-only) ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.ysb-on:not(.ysb-generic-only) ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+html.ysb-on:not(.ysb-generic-only) grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.ysb-on:not(.ysb-generic-only) grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2),
+/* Only collapse a section when the Shorts shelf is ALL it contains: on watch pages, search and
+   history the same section also holds the normal videos. */
+html.ysb-on:not(.ysb-generic-only) ytd-item-section-renderer:has(> #contents > ytd-reel-shelf-renderer:only-child),
+
+/* --- Individual Shorts tiles mixed into feeds / search / related --- */
+html.ysb-on:not(.ysb-generic-only) ytm-shorts-lockup-view-model,
+html.ysb-on:not(.ysb-generic-only) ytm-shorts-lockup-view-model-v2,
+html.ysb-on:not(.ysb-generic-only) ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.ysb-on:not(.ysb-generic-only) ytd-video-renderer:has(a[href^="/shorts/"]),
+html.ysb-on:not(.ysb-generic-only) ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.ysb-on:not(.ysb-generic-only) ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.ysb-on:not(.ysb-generic-only) yt-lockup-view-model:has(a[href^="/shorts/"]),
+html.ysb-on:not(.ysb-generic-only) ytm-video-with-context-renderer:has(a[href^="/shorts/"]),
+html.ysb-on:not(.ysb-generic-only) ytm-compact-video-renderer:has(a[href^="/shorts/"]),
+
+/* --- Channel page "Shorts" tab --- */
+html.ysb-on:not(.ysb-generic-only) yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* Layer 2: whatever content.js found from links, page structure and the "Shorts" label. */
+html.ysb-on [data-ysb-hidden] {
+  display: none !important;
+}
