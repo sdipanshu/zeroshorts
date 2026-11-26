@@ -41,7 +41,7 @@ This writes `dist/zeroshorts-<version>.zip`. Store graphics and listing text are
 
 ## Privacy
 
-ZeroShorts stores a single on/off setting with Chrome's extension storage and nothing else. See the [privacy policy](docs/privacy.html).
+ZeroShorts stores a single on/off setting with Chrome's extension storage and nothing else. See the [privacy policy](https://sdipanshu.github.io/zeroshorts/privacy.html).
 
 ---
 
