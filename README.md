@@ -1,4 +1,4 @@
-# UnShort — Hide & Block Shorts on YouTube™
+# ZeroShorts — Hide & Block Shorts on YouTube™
 
 A Chrome extension that removes YouTube™ Shorts so you only see regular videos.
 
@@ -21,7 +21,7 @@ A Chrome extension that removes YouTube™ Shorts so you only see regular videos
 
 ## How it finds Shorts
 
-YouTube renames its page elements often, so UnShort uses two layers:
+YouTube renames its page elements often, so ZeroShorts uses two layers:
 
 1. **`content.css`**: YouTube's current element names. Hides Shorts before the page paints.
 2. **`content.js`**: signals that rarely change:
@@ -37,12 +37,12 @@ The second layer alone hides every Short on the pages tested, so a YouTube redes
 python build.py
 ```
 
-This writes `dist/unshort-<version>.zip`. Store graphics and listing text are in [`store/`](store/); the privacy policy is [`docs/privacy.html`](docs/privacy.html).
+This writes `dist/zeroshorts-<version>.zip`. Store graphics and listing text are in [`store/`](store/); the privacy policy is [`docs/privacy.html`](docs/privacy.html).
 
 ## Privacy
 
-UnShort stores a single on/off setting with Chrome's extension storage and nothing else. See the [privacy policy](docs/privacy.html).
+ZeroShorts stores a single on/off setting with Chrome's extension storage and nothing else. See the [privacy policy](docs/privacy.html).
 
 ---
 
-YouTube is a trademark of Google LLC. UnShort is not affiliated with or endorsed by Google.
+YouTube is a trademark of Google LLC. ZeroShorts is not affiliated with or endorsed by Google.

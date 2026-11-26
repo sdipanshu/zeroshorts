@@ -1,4 +1,4 @@
-"""Build the Chrome Web Store package: dist/unshort-<version>.zip
+"""Build the Chrome Web Store package: dist/zeroshorts-<version>.zip
 
 Only the files the extension needs go in. Paths use forward slashes, which the store
 expects (Windows' own zip tools can write backslashes, which breaks the icons folder).
@@ -12,7 +12,7 @@ FILES = ["manifest.json", "background.js", "content.js", "content.css", "popup.h
 FILES += [f"icons/icon{size}.png" for size in (16, 32, 48, 128)]
 
 version = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["version"]
-out = ROOT / "dist" / f"unshort-{version}.zip"
+out = ROOT / "dist" / f"zeroshorts-{version}.zip"
 out.parent.mkdir(exist_ok=True)
 
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:

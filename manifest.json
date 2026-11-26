@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "UnShort — Hide & Block Shorts on YouTube™",
-  "short_name": "UnShort",
+  "name": "ZeroShorts — Hide & Block Shorts on YouTube™",
+  "short_name": "ZeroShorts",
   "version": "1.1.0",
   "description": "Hide YouTube™ Shorts everywhere: home, search, subscriptions, channels and mobile. One-click on/off. No data collected.",
   "permissions": ["storage"],
@@ -11,7 +11,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "UnShort",
+    "default_title": "ZeroShorts",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
